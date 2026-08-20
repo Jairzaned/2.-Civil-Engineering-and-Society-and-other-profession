@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineering & Society Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-content.expanded { max-height: 1000px; transition: max-height 0.5s ease-in; }
+        
+        /* Custom Figure Styles */
+        .figure-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans leading-relaxed tracking-wide">
+
+    <!-- Navigation -->
+    <nav class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold flex items-center gap-2">
+                    <i class="fas fa-hard-hat text-yellow-400"></i> CE Explorer
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                    <a href="#intro" class="hover:text-yellow-400 transition">Introduction</a>
+                    <a href="#roles" class="hover:text-yellow-400 transition">Roles & Duties</a>
+                    <a href="#career" class="hover:text-yellow-400 transition">Career Path</a>
+                    <a href="#pice" class="hover:text-yellow-400 transition">PICE & Ethics</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header class="bg-blue-800 text-white py-20 text-center px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Civil Engineering & Society</h1>
+        <p class="text-lg md:text-xl max-w-2xl mx-auto text-blue-200">
+            An interactive guide exploring the oldest engineering profession, its duties, career paths, and its profound impact on human habitats based on "2. Civil Engineering and Society and other profession.pdf".
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6 my-8 space-y-16">
+
+        <!-- SECTION 1: Introduction -->
+        <section id="intro" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-blue-900 border-b-4 border-yellow-400 inline-block mb-6">What is a Civil Engineer?</h2>
+            <p class="mb-4 text-lg">
+                Civil engineering deals with the design, construction, and maintenance of the physical and naturally built environment. Engineers create the world that never was by applying math and science to natural resources.
+            </p>
+            
+            <!-- Figure 1: Scientist vs Engineer -->
+            <div class="figure-box text-center">
+                <h3 class="text-sm font-bold text-blue-500 uppercase tracking-wider mb-4">Figure 1: The Core Difference</h3>
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-6">
+                    <div class="flex-1 bg-white p-6 rounded shadow border-t-4 border-purple-500">
+                        <i class="fas fa-microscope text-4xl text-purple-500 mb-3"></i>
+                        <h4 class="text-xl font-bold mb-2">The Scientist</h4>
+                        <p class="text-gray-600">Asks "Why?" Investigates phenomena to discover the world that exists. <em>Builds in order to learn.</em></p>
+                    </div>
+                    <div class="flex items-center justify-center text-gray-400 text-2xl font-bold">VS</div>
+                    <div class="flex-1 bg-white p-6 rounded shadow border-t-4 border-yellow-500">
+                        <i class="fas fa-tools text-4xl text-yellow-500 mb-3"></i>
+                        <h4 class="text-xl font-bold mb-2">The Engineer</h4>
+                        <p class="text-gray-600">Asks "How?" Creates solutions to practical problems. <em>Learns in order to build.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Figure 2: Sub-disciplines -->
+            <div class="figure-box mt-8">
+                <h3 class="text-sm font-bold text-blue-500 uppercase tracking-wider mb-4 text-center">Figure 2: Major Sub-disciplines</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+                    <div class="p-4 bg-white rounded shadow-sm hover:shadow-md transition"><i class="fas fa-building text-blue-600 text-3xl mb-2"></i><br><span class="font-semibold">Structural</span></div>
+                    <div class="p-4 bg-white rounded shadow-sm hover:shadow-md transition"><i class="fas fa-water text-blue-400 text-3xl mb-2"></i><br><span class="font-semibold">Water Resources</span></div>
+                    <div class="p-4 bg-white rounded shadow-sm hover:shadow-md transition"><i class="fas fa-mountain text-amber-700 text-3xl mb-2"></i><br><span class="font-semibold">Geotechnical</span></div>
+                    <div class="p-4 bg-white rounded shadow-sm hover:shadow-md transition"><i class="fas fa-crane text-yellow-500 text-3xl mb-2"></i><br><span class="font-semibold">Construction</span></div>
+                    <div class="p-4 bg-white rounded shadow-sm hover:shadow-md transition"><i class="fas fa-road text-gray-600 text-3xl mb-2"></i><br><span class="font-semibold">Transportation</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Roles and Duties (Interactive Tabs) -->
+        <section id="roles" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-blue-900 border-b-4 border-yellow-400 inline-block mb-6">Functions & Duties</h2>
+            <p class="mb-6 text-lg">The functions of a civil engineer span the entire lifecycle of an infrastructure project. Click the phases below to explore the duties involved in each step.</p>
+
+            <!-- Figure 3: Project Lifecycle Tabs -->
+            <div class="bg-white shadow rounded-lg overflow-hidden border border-gray-200">
+                <div class="flex flex-wrap border-b border-gray-200 bg-gray-100">
+                    <button class="flex-1 py-4 px-6 text-center font-bold text-blue-800 bg-white border-b-2 border-blue-600 focus:outline-none transition-colors tab-btn" onclick="openTab(event, 'pre-const')">
+                        <i class="fas fa-search-location mr-2"></i> Pre-Construction
+                    </button>
+                    <button class="flex-1 py-4 px-6 text-center font-bold text-gray-500 hover:text-blue-600 focus:outline-none transition-colors tab-btn" onclick="openTab(event, 'during-const')">
+                        <i class="fas fa-hammer mr-2"></i> Construction
+                    </button>
+                    <button class="flex-1 py-4 px-6 text-center font-bold text-gray-500 hover:text-blue-600 focus:outline-none transition-colors tab-btn" onclick="openTab(event, 'post-const')">
+                        <i class="fas fa-clipboard-check mr-2"></i> Post-Construction
+                    </button>
+                </div>
+
+                <div class="p-8">
+                    <div id="pre-const" class="tab-content active">
+                        <h3 class="text-2xl font-bold mb-4 text-blue-800">Feasibility, Site Investigation & Design</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                            <li><strong>Feasibility Studies:</strong> Analyzing economic and engineering problems before starting. Considering alternatives (e.g., bridge vs. tunnel).</li>
+                            <li><strong>Site Investigations:</strong> Rigorous study of ground and substructure (Soil Mechanics). Prevents massive financial losses later.</li>
+                            <li><strong>Design:</strong> Applying hydraulics, thermodynamics, and structural analysis. Using modern computer software to rigorously analyze designs.</li>
+                            <li><strong>Permitting:</strong> Compiling and submitting permit applications to local/federal agencies.</li>
+                        </ul>
+                    </div>
+                    <div id="during-const" class="tab-content">
+                        <h3 class="text-2xl font-bold mb-4 text-blue-800">Construction & Project Management</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                            <li><strong>Supervision:</strong> Ensuring safe work practices are followed on-site. Overseeing the translation of blueprints to physical reality.</li>
+                            <li><strong>Turnkey Contracts:</strong> Managing package contracts where the contractor finances, designs, specifies, and constructs the project in its entirety.</li>
+                            <li><strong>Material Testing:</strong> Analyzing concrete, wood, asphalt, or steel for adequacy.</li>
+                            <li><strong>Surveying:</strong> Establishing building locations, reference points, grades, and elevations.</li>
+                        </ul>
+                    </div>
+                    <div id="post-const" class="tab-content">
+                        <h3 class="text-2xl font-bold mb-4 text-blue-800">Maintenance & Research</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                            <li><strong>Maintenance:</strong> Managing the repair, replacement, and upkeep of public/private infrastructure. Often handled by local government or public works departments.</li>
+                            <li><strong>Research:</strong> Undertaken by government agencies, universities, and industrial foundations to improve materials, pollution control, and building methods.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Career Path (Interactive Timeline) -->
+        <section id="career" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-blue-900 border-b-4 border-yellow-400 inline-block mb-6">The Career Path</h2>
+            <p class="mb-8 text-lg">A civil engineering career evolves significantly over time. As technical expertise grows, engineers often transition into management and business development.</p>
+
+            <!-- Figure 4: Career Timeline -->
+            <div class="figure-box">
+                <h3 class="text-sm font-bold text-blue-500 uppercase tracking-wider mb-6 text-center">Figure 4: Career Progression Timeline</h3>
+                
+                <div class="relative border-l-4 border-blue-300 ml-4 md:ml-12 space-y-8 pb-4">
+                    
+                    <!-- 1st Year -->
+                    <div class="relative pl-8">
+                        <div class="absolute w-6 h-6 bg-yellow-400 rounded-full -left-[15px] top-1 border-4 border-white shadow"></div>
+                        <h4 class="text-xl font-bold text-blue-800">1st Year Engineer</h4>
+                        <p class="text-sm text-gray-500 mb-2">Learning the Ropes</p>
+                        <p class="text-gray-700">Focus on building a good reputation, learning the corporate culture, and finding a mentor. Tasks include heavy data processing, field work, and learning from senior engineers.</p>
+                    </div>
+
+                    <!-- 2-5 Years -->
+                    <div class="relative pl-8">
+                        <div class="absolute w-6 h-6 bg-blue-500 rounded-full -left-[15px] top-1 border-4 border-white shadow"></div>
+                        <h4 class="text-xl font-bold text-blue-800">2 - 5 Years Experience</h4>
+                        <p class="text-sm text-gray-500 mb-2">Specialization & Independence</p>
+                        <p class="text-gray-700">Writing engineering reports (>50% of time), calling clients/vendors, performing design calculations, and overseeing construction. Usually working towards or having recently obtained a Professional Engineer (PE) license.</p>
+                    </div>
+
+                    <!-- ~5 Years -->
+                    <div class="relative pl-8">
+                        <div class="absolute w-6 h-6 bg-blue-700 rounded-full -left-[15px] top-1 border-4 border-white shadow"></div>
+                        <h4 class="text-xl font-bold text-blue-800">~5 Years: Project Engineer</h4>
+                        <p class="text-sm text-gray-500 mb-2">Coordination & Business Development</p>
+                        <p class="text-gray-700">Writing proposals, developing industry relationships, coordinating junior engineers, delegating work, and presenting at technical conferences.</p>
+                    </div>
+
+                    <!-- >10 Years -->
+                    <div class="relative pl-8">
+                        <div class="absolute w-6 h-6 bg-blue-900 rounded-full -left-[15px] top-1 border-4 border-white shadow"></div>
+                        <h4 class="text-xl font-bold text-blue-800">> 10 Years: Project Manager</h4>
+                        <p class="text-sm text-gray-500 mb-2">Leadership & Budgeting</p>
+                        <p class="text-gray-700">Selecting project engineers, ensuring projects stay on budget and on time, interacting closely with clients, and managing large-scale, multi-task remediation or construction projects.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h4 class="font-bold text-lg mb-3"><i class="fas fa-coins text-yellow-500 mr-2"></i> Compensation Note</h4>
+                <p class="text-gray-700 text-sm">Salaries vary widely based on region, education (BS vs MS vs PhD), and experience. A master's degree is increasingly considered the basic preparation for professional practice, often resulting in more rapid advancement and higher pay.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PICE & Ethics (Accordions) -->
+        <section id="pice" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-blue-900 border-b-4 border-yellow-400 inline-block mb-6">PICE, Ethics, & R.A. 544</h2>
+            <p class="mb-6 text-lg">In the Philippines, the profession is guided by the Philippine Institute of Civil Engineers (PICE) and regulated by Republic Act No. 544. Click to expand and learn more.</p>
+
+            <div class="space-y-4">
+                
+                <!-- Accordion 1 -->
+                <div class="border border-gray-200 rounded bg-white">
+                    <button class="w-full px-6 py-4 text-left font-bold text-blue-900 bg-gray-50 hover:bg-gray-100 focus:outline-none flex justify-between items-center" onclick="toggleAccordion('acc-pice')">
+                        <span><i class="fas fa-flag-philippines mr-2"></i> History of PICE</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-200" id="icon-acc-pice"></i>
+                    </button>
+                    <div id="acc-pice" class="accordion-content px-6">
+                        <div class="py-4 text-gray-700 text-sm space-y-3 border-t border-gray-200">
+                            <p>The <strong>Philippine Institute of Civil Engineers (PICE)</strong> was officially registered on December 11, 1973. It was the culmination of a vision to merge two separate organizations:</p>
+                            <ul class="list-disc pl-5">
+                                <li><strong>PSCE (Philippine Society of Civil Engineers):</strong> Formed in the late twenties, mostly comprised of government engineers (first president: Engr. Marcial Kasilag).</li>
+                                <li><strong>PACE (Philippine Association of Civil Engineers):</strong> Formed in 1937, led by private sector engineers (first president: Enrique Sto. Tomas Cortes). PACE was instrumental in passing R.A. 544 in 1950.</li>
+                            </ul>
+                            <p>Cesar A. Caliwara served as the first president of the merged PICE in 1974. Today, PICE is the only official recognized organization of civil engineers in the Philippines by the PRC.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 2 -->
+                <div class="border border-gray-200 rounded bg-white">
+                    <button class="w-full px-6 py-4 text-left font-bold text-blue-900 bg-gray-50 hover:bg-gray-100 focus:outline-none flex justify-between items-center" onclick="toggleAccordion('acc-ethics')">
+                        <span><i class="fas fa-balance-scale mr-2"></i> Code of Ethics: Fundamental Canons</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-200" id="icon-acc-ethics"></i>
+                    </button>
+                    <div id="acc-ethics" class="accordion-content px-6">
+                        <div class="py-4 text-gray-700 text-sm space-y-2 border-t border-gray-200">
+                            <ol class="list-decimal pl-5 space-y-2">
+                                <li>Hold paramount the safety, health, and welfare of the public and comply with sustainable development principles.</li>
+                                <li>Perform services only in areas of competence.</li>
+                                <li>Issue public statements only in an objective and truthful manner.</li>
+                                <li>Act as faithful agents or trustees for employers/clients and avoid conflicts of interest.</li>
+                                <li>Build reputation on merit and do not compete unfairly.</li>
+                                <li>Uphold the honor, integrity, and dignity of the profession.</li>
+                                <li>Continue professional development throughout their careers.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 3 -->
+                <div class="border border-gray-200 rounded bg-white">
+                    <button class="w-full px-6 py-4 text-left font-bold text-blue-900 bg-gray-50 hover:bg-gray-100 focus:outline-none flex justify-between items-center" onclick="toggleAccordion('acc-ra544')">
+                        <span><i class="fas fa-gavel mr-2"></i> R.A. 544 (Civil Engineering Law) Highlights</span>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-200" id="icon-acc-ra544"></i>
+                    </button>
+                    <div id="acc-ra544" class="accordion-content px-6">
+                        <div class="py-4 text-gray-700 text-sm space-y-3 border-t border-gray-200">
+                            <p><strong>Approved: June 17, 1950.</strong> Regulates the practice of Civil Engineering in the Philippines.</p>
+                            <ul class="list-disc pl-5">
+                                <li><strong>Definition of Practice:</strong> Embraces services in consultation, design, preparation of plans, estimates, erection, and supervision of structures (streets, bridges, buildings, water supply, etc.).</li>
+                                <li><strong>Board of Examiners:</strong> Composed of a chairman and two members appointed by the President.</li>
+                                <li><strong>Exam Requirements:</strong> Must be 21+ years old, a citizen of the Philippines, of good moral character, and a graduate of a 4-year recognized CE course.</li>
+                                <li><strong>Seal Use:</strong> Plans and specs prepared by a registered civil engineer must be stamped with their authorized seal. It is unlawful to use an expired or revoked seal.</li>
+                                <li><strong>Corporate Practice:</strong> No firm, partnership, or corporation may be registered as such for the practice of CE. However, properly registered individuals may form partnerships.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-blue-900 text-blue-200 text-center py-8">
+        <p class="text-sm">Based on "2. Civil Engineering and Society and other profession.pdf"</p>
+        <p class="text-xs mt-2 opacity-75">Interactive HTML representation</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Tab switching logic
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("text-blue-800", "bg-white", "border-blue-600");
+                tablinks[i].classList.add("text-gray-500", "bg-gray-100");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.remove("text-gray-500", "bg-gray-100");
+            evt.currentTarget.classList.add("text-blue-800", "bg-white", "border-blue-600");
+        }
+
+        // Accordion logic
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                icon.classList.remove('rotate-180');
+            } else {
+                // Optional: close others
+                document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('expanded'));
+                document.querySelectorAll('[id^="icon-acc-"]').forEach(el => el.classList.remove('rotate-180'));
+                
+                content.classList.add('expanded');
+                icon.classList.add('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
